@@ -1,6 +1,6 @@
 # Loja ZaptUtil: modelagem e análise em SQL
 
-Projeto de estudo em banco de dados para uma loja fictícia de informática (periféricos e armazenamento), feito em **MySQL**.
+Projeto de estudo em banco de dados para uma loja fictícia de informática (periféricos e armazenamento), feito em **MySQL** com dashboard em **Power BI**.
 
 ## O que o projeto mostra
 - Modelagem relacional com chaves primárias e estrangeiras
@@ -9,6 +9,7 @@ Projeto de estudo em banco de dados para uma loja fictícia de informática (per
 - View com análise de **lucro e margem por produto**
 - Window functions: ranking de produtos (`RANK`), participação no lucro total e receita acumulada por mês (`SUM() OVER`)
 - CTE (`WITH`) para organizar consultas em etapas
+- Dashboard no Power BI conectado ao MySQL, com medidas em DAX
 
 ## Modelo de dados
 - `clientes` 1:N `pedidos`
@@ -21,15 +22,20 @@ Projeto de estudo em banco de dados para uma loja fictícia de informática (per
 
 Insight: o SSD 1TB tem a maior receita, mas a menor margem (17,5%).
 
+## Dashboard no Power BI
+![Dashboard Power BI](imagens/dashboard_powerbi.png)
+
+Painel conectado ao MySQL com medidas em DAX (Receita, Lucro, Margem %), filtro por categoria e evolução mensal da receita. Arquivo: `dashboard_loja.pbix`.
+
 ## Como executar
 1. Rode `01_loja_zaptutil.sql` (schema, tabelas, dados e view).
 2. Rode `02_normalizacao.sql` **uma única vez**.
 3. Rode `03_dados_extras.sql` **uma única vez**.
 4. Rode `04_window_functions.sql` quantas vezes quiser.
+5. Para o dashboard, abra `dashboard_loja.pbix` no Power BI Desktop e aponte a conexão para o seu MySQL local (`localhost:3306`, banco `zaptutil_estudo`).
 
 ## Próximos passos
-- Dashboard no Power BI conectado ao MySQL
-- Migração dos dados para BigQuery
+- Migração dos dados para BigQuery (Google Cloud)
 
 ## Autor
 Erickson Fernandes, Blumenau/SC. Estudante de Banco de Dados, com 4 anos de experiência em rotinas fiscais e contábeis, em transição para análise de dados.
