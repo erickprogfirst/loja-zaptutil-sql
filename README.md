@@ -1,6 +1,6 @@
 # Loja ZaptUtil: modelagem e análise em SQL
 
-Projeto de estudo em banco de dados para uma loja fictícia de informática (periféricos e armazenamento), feito em **MySQL** com dashboard em **Power BI**.
+Projeto de estudo em banco de dados para uma loja fictícia de informática (periféricos e armazenamento), feito em **MySQL**, com dashboard em **Power BI** e migração para **BigQuery**.
 
 ## O que o projeto mostra
 - Modelagem relacional com chaves primárias e estrangeiras
@@ -34,8 +34,18 @@ Painel conectado ao MySQL com medidas em DAX (Receita, Lucro, Margem %), filtro 
 4. Rode `04_window_functions.sql` quantas vezes quiser.
 5. Para o dashboard, abra `dashboard_loja.pbix` no Power BI Desktop e aponte a conexão para o seu MySQL local (`localhost:3306`, banco `zaptutil_estudo`).
 
+## Migração para BigQuery (Google Cloud)
+Os dados foram exportados do MySQL em CSV (pasta `dados/`) e carregados no BigQuery (modo Sandbox, sem custo). A view `vw_margem_produto` foi recriada em `05_bigquery_vw_margem.sql` e o resultado bate com o do MySQL.
+
+| | MySQL | BigQuery |
+|---|---|---|
+| Escolher o banco | `USE banco;` | nome completo `projeto.conjunto.tabela` entre crases |
+| Chaves primária e estrangeira | impostas pelo banco | não impostas (modo NULLABLE) |
+| Como os dados entram | `INSERT` e scripts | carga de arquivos (CSV) |
+
 ## Próximos passos
-- Migração dos dados para BigQuery (Google Cloud)
+- Conectar o painel ao BigQuery (Power BI ou Looker Studio)
+- Consultas com window functions no BigQuery
 
 ## Autor
 Erickson Fernandes, Blumenau/SC. Estudante de Banco de Dados, com 4 anos de experiência em rotinas fiscais e contábeis, em transição para análise de dados.

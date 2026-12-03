@@ -1,0 +1,6 @@
+id,nome,preco_venda,custo,estoque,categoria_id
+1,"Mouse Gamer",120.00,70.00,15,1
+2,"Teclado Mecânico",250.00,160.00,10,1
+3,"SSD 1TB",400.00,330.00,8,2
+4,"Headset Gamer",300.00,190.00,12,1
+5,"HD Externo 2TB",450.00,360.00,6,2
