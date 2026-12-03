@@ -33,6 +33,7 @@ Painel conectado ao MySQL com medidas em DAX (Receita, Lucro, Margem %), filtro 
 3. Rode `03_dados_extras.sql` **uma única vez**.
 4. Rode `04_window_functions.sql` quantas vezes quiser.
 5. Para o dashboard, abra `dashboard_loja.pbix` no Power BI Desktop e aponte a conexão para o seu MySQL local (`localhost:3306`, banco `zaptutil_estudo`).
+6. Para o BigQuery, carregue os CSVs da pasta `dados/` em um conjunto de dados e rode `05_bigquery_vw_margem.sql`.
 
 ## Migração para BigQuery (Google Cloud)
 Os dados foram exportados do MySQL em CSV (pasta `dados/`) e carregados no BigQuery (modo Sandbox, sem custo). A view `vw_margem_produto` foi recriada em `05_bigquery_vw_margem.sql` e o resultado bate com o do MySQL.
@@ -40,7 +41,7 @@ Os dados foram exportados do MySQL em CSV (pasta `dados/`) e carregados no BigQu
 | | MySQL | BigQuery |
 |---|---|---|
 | Escolher o banco | `USE banco;` | nome completo `projeto.conjunto.tabela` entre crases |
-| Chaves primária e estrangeira | impostas pelo banco | não impostas (modo NULLABLE) |
+| Chaves primária e estrangeira | impostas pelo banco | não impostas na carga por CSV; colunas aceitam vazio (NULLABLE) |
 | Como os dados entram | `INSERT` e scripts | carga de arquivos (CSV) |
 
 ## Próximos passos
